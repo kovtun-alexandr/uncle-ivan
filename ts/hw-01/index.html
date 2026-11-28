@@ -10,12 +10,8 @@
         href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="./css/style.css">
-    <title>Document</title>
+    <title>Character Counter</title>
     <script type="module" src="./scripts/main.js" defer></script>
-
-    <style>
-
-    </style>
 </head>
 
 <body class="dark-theme">
@@ -25,7 +21,7 @@
                 <img src="./images/logo.svg" alt="Logo" class="logo-img">
                 <span class="logo-text">Character Counter</span>
             </div>
-            <button class="toggle-theme">
+            <button class="toggle-theme" type="button" aria-label="Toggle theme">
                 <img src="./images/dark_icon.svg" alt="icon">
             </button>
         </div>
@@ -34,7 +30,7 @@
         <section class="container main">
             <h1 class="title">Analyze your text in real-time.</h1>
             <form class="analyze-form" action="#">
-                <div class="analyve-row">
+                <div class="analyze-row">
                     <textarea name="text" id="text" placeholder="Start typing here… (or paste your text)"></textarea>
                 </div>
                 <div class="analyze-row">
@@ -49,7 +45,7 @@
                         </label>
                         <label for="character-count" class="character-count">
                             <input type="number" name="character" min="0" max="999" id="character-count" value="300"
-                                hidden>
+                                aria-label="Character limit" hidden>
                         </label>
                     </div>
                     <div class="analyze-time">Approx. reading time: <span class="time">0 minutes</span></div>
