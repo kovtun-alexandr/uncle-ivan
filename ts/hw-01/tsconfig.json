@@ -2,7 +2,7 @@
     "compilerOptions": {
         "outDir": "./scripts",
         "rootDir": "./ts",
-        "allowJs": true,
+        "strict": true,
         "target": "ES2017",
         "module": "ES2020",
     },
