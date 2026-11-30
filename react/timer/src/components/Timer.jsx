@@ -1,8 +1,22 @@
-function Timer() {
+function Timer(actions) {
     return (
-        <div>
-
-        </div>
+        <form action="#">
+            <div className="row">
+                <label htmlFor="time">
+                    <input
+                        id="time"
+                        type="number"
+                        min={0}
+                    />
+                </label>
+            </div>
+            {actions && (
+                <div className="row">
+                    {actions.map(action =>
+                    )}
+                </div>
+            )}
+        </form>
     );
 }
 
