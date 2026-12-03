@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+@layer base {
+    body {
+        @apply flex justify-center h-screen flex-col items-center bg-[#D6FAEE];
+    }
+}
