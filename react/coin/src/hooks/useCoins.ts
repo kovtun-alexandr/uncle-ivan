@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react"
 import { fetchCoins } from "../api/coins"
+import type { Coin } from "../types/coin"
 
-export function useCoins() {
-    const [coins, setCoins] = useState([])
+export function useCoins(limit: number) {
+    const [coins, setCoins] = useState<Coin[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
 
@@ -10,9 +11,10 @@ export function useCoins() {
         const controller = new AbortController()
 
         async function loadCoins() {
+            setLoading(true)
+            setError(null)
             try {
-                const data = await fetchCoins(controller.signal)
-                setCoins(data)
+                setCoins(await fetchCoins(limit, controller.signal))
             } catch (err) {
                 if (err instanceof Error && err.name === "AbortError") return
                 setError(err instanceof Error ? err.message : "Unknown error")
@@ -23,7 +25,7 @@ export function useCoins() {
 
         loadCoins()
         return () => controller.abort()
-    }, [])
+    }, [limit])
 
     return { coins, loading, error }
 }
