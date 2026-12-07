@@ -6,6 +6,7 @@ export function useCoins(limit: number) {
     const [coins, setCoins] = useState<Coin[]>([])
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+    const [attempt, setAttempt] = useState(0)
 
     useEffect(() => {
         const controller = new AbortController()
@@ -27,5 +28,7 @@ export function useCoins(limit: number) {
         return () => controller.abort()
     }, [limit])
 
-    return { coins, loading, error }
+    const refetch = () => setAttempt((n) => n + 1)
+
+    return { coins, loading, error, refetch }
 }

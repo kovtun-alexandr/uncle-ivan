@@ -1,5 +1,5 @@
 import type { Coin } from "../../types/coin";
-import CoinCard from "./CoinCaed";
+import CoinCard from "./CoinCard";
 
 interface CoinListProps {
     coins: Coin[]
