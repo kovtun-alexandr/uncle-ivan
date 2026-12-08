@@ -26,7 +26,7 @@ export function useCoins(limit: number) {
 
         loadCoins()
         return () => controller.abort()
-    }, [limit])
+    }, [limit, attempt])
 
     const refetch = () => setAttempt((n) => n + 1)
 
