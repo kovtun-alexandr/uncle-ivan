@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { Coin } from "../../types/coin";
 
 interface CoinCardProps {
@@ -7,9 +8,10 @@ interface CoinCardProps {
 function CoinCard({ coin }: CoinCardProps) {
     const change = coin.price_change_percentage_24h
     return (
-        <div
+        <Link
+            to={`/coin/${coin.id}`}
             key={coin.id}
-            className="rounded-xl border p-4 border-line"
+            className="rounded-xl border p-4 border-line transition-all duration-300  ease-in-out hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(34,211,238,0.2)]"
         >
             <div
                 className="mb-3 flex items-center gap-3"
@@ -25,7 +27,7 @@ function CoinCard({ coin }: CoinCardProps) {
                 Change 24h: {change !== null ? `${change.toFixed(2)}%` : "—"}
             </p>
             <p>Market Cap: ${coin.market_cap?.toLocaleString() ?? "—"}</p>
-        </div>
+        </Link>
     );
 }
 
