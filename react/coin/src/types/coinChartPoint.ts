@@ -1,0 +1,1 @@
+export type CoinChartPoint = [timestamp: number, price: number]
