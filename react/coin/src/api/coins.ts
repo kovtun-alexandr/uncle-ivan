@@ -1,4 +1,5 @@
 import type { Coin } from "../types/coin";
+import type { CoinChartPoint } from "../types/coinChartPoint";
 import type { CoinDetails } from "../types/coinDetails";
 
 const API_URL = import.meta.env.VITE_COINS_API_URL as string;
@@ -17,4 +18,13 @@ export async function fetchCoinDetails(id: string, signal?: AbortSignal): Promis
     if (res.status === 404) throw new Error(`Coin with id ${id} not found`)
     if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
     return res.json()
+}
+
+export async function fetchCoinChartData(id: string, days: number, signal?: AbortSignal): Promise<CoinChartPoint[]> {
+    const url = `${DETAILS_URL}${id}/market_chart?vs_currency=usd&days=${days}`
+    const res = await fetch(url, { signal })
+    if (res.status === 404) throw new Error(`Coin with id ${id} not found`)
+    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`)
+    const data = await res.json()
+    return data.prices
 }
