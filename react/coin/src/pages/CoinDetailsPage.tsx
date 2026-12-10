@@ -7,6 +7,7 @@ import CoinPrice from "../components/coin-details/CoinPrice";
 import CoinStats from "../components/coin-details/CoinStats";
 import CoinDescription from "../components/coin-details/CoinDescription";
 import BackToCoinsLink from "../components/coin-details/BackToCoinsLink";
+import CoinChart from "../components/coin-details/CoinChart";
 
 function CoinDetailsPage() {
     const { id } = useParams<{ id: string }>();
@@ -22,6 +23,7 @@ function CoinDetailsPage() {
         <section className="coin-details-page space-y-6">
             <CoinHeader coinDetails={coinDetails} />
             <CoinPrice coinDetails={coinDetails} />
+            <CoinChart />
             <CoinStats coinDetails={coinDetails} />
             {description && (
                 <CoinDescription description={description} />
