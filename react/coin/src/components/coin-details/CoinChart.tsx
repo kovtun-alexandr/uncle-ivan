@@ -53,7 +53,7 @@ function CoinChart() {
         },
     }
     return (
-        <section className="coin-chart">
+        <section className="coin-chart flex flex-col gap-4 rounded-md">
             <CoinChartPeriod
                 period={period}
                 onPeriodChange={setPeriod}
