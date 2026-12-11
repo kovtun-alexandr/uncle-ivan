@@ -12,23 +12,24 @@ import CoinChart from "../components/coin-details/CoinChart";
 function CoinDetailsPage() {
     const { id } = useParams<{ id: string }>();
     const { coinDetails, loading, error, refetch } = useCoinDetails(id!);
-
-    if (loading) return <Loading />
-    if (error) return <ErrorMessage message={error} onRetry={refetch} />
-    if (!coinDetails) return null
-
-    const description = coinDetails.description.en.replace(/<[^>]*>/g, "")
+    const description = coinDetails?.description?.en?.replace(/<[^>]*>/g, "") ?? "";
 
     return (
-        <section className="coin-details-page space-y-6">
-            <CoinHeader coinDetails={coinDetails} />
-            <CoinPrice coinDetails={coinDetails} />
-            <CoinChart />
-            <CoinStats coinDetails={coinDetails} />
-            {description && (
-                <CoinDescription description={description} />
+        <section className="coin-details-page flex flex-col gap-4">
+            {loading && <Loading />}
+            {error && <ErrorMessage message={error} onRetry={refetch} />}
+            {!loading && !error && coinDetails && (
+                <>
+                    <CoinHeader coinDetails={coinDetails} />
+                    <CoinPrice coinDetails={coinDetails} />
+                    <CoinChart />
+                    <CoinStats coinDetails={coinDetails} />
+                    {description && (
+                        <CoinDescription description={description} />
+                    )}
+                    <BackToCoinsLink>&larr; Back to Coins List</BackToCoinsLink>
+                </>
             )}
-            <BackToCoinsLink>&larr; Back to Coins List</BackToCoinsLink>
         </section>
     );
 }
