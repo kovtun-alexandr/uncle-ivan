@@ -17,6 +17,7 @@ import { formatChartLabel, formatDateTime, formatUSD } from '../../utils/formatt
 import Loading from '../Loading';
 import ErrorMessage from '../ErrorMessage';
 import { useChartColors } from '../../hooks/useChartColors';
+import { DEFAULT_CHART_PERIOD, type ChartPeriod } from '../../constants/chartPeriods';
 
 ChartJS.register(
     CategoryScale,
@@ -29,7 +30,7 @@ ChartJS.register(
 
 function CoinChart() {
     const { id } = useParams<{ id: string }>()
-    const [period, setPeriod] = useState(7) // Default to 7 days
+    const [period, setPeriod] = useState<ChartPeriod>(DEFAULT_CHART_PERIOD);
     const { chartData, loading, error, refetch } = useCoinChartPoint(id!, period)
 
     const labels = chartData?.map(point => formatChartLabel(point[0], period)) ?? []
