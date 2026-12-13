@@ -1,7 +1,7 @@
 function CoinsLimit({ limit, onLimitChange }: { limit: number; onLimitChange: (newLimit: number) => void }) {
     const options = [5, 10, 25, 50];
     return (
-        <label className="flex items-center gap-2 text-sm text-neutral-300">
+        <label className="flex items-center gap-2 text-sm text-muted">
             <span>Show coins:</span>
 
             <select
