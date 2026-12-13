@@ -23,3 +23,26 @@ export const formatPercentage = (n: number | null | undefined) => {
 export const formatDate = (s: string | null | undefined) => {
     return s ? new Date(s).toLocaleDateString("uk-UA") : "—"
 }
+
+export const formatChartLabel = (timestamp: number, days: number) => {
+    const date = new Date(timestamp);
+
+    if (days <= 1) {
+        return date.toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" })
+    }
+
+    if (days <= 90) {
+        return date.toLocaleDateString("uk-UA", { day: "2-digit", month: "2-digit" })
+    }
+
+    return date.toLocaleDateString("uk-UA", { day: "2-digit", month: "2-digit", year: "2-digit" })
+};
+
+export const formatDateTime = (timestamp: number) =>
+    new Date(timestamp).toLocaleString("uk-UA", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+    })
