@@ -1,5 +1,4 @@
-import type { ChangeEvent } from 'react';
-import { CHART_PERIODS, isChartPeriod, type ChartPeriod } from '../../constants/chartPeriods';
+import { CHART_PERIODS, type ChartPeriod } from '../../constants/chartPeriods';
 
 interface CoinChartPeriodProps {
     period: ChartPeriod;

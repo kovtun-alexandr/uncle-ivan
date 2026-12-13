@@ -9,6 +9,3 @@ export const CHART_PERIODS = [
 export type ChartPeriod = (typeof CHART_PERIODS)[number]["days"]; // 1 | 7 | 30 | 90 | 365
 
 export const DEFAULT_CHART_PERIOD: ChartPeriod = 7;
-
-export const isChartPeriod = (value: number): value is ChartPeriod =>
-    CHART_PERIODS.some((p) => p.days === value)
