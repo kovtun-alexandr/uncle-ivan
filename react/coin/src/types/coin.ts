@@ -7,4 +7,5 @@ export interface Coin {
     market_cap: number | null
     market_cap_rank: number
     price_change_percentage_24h: number | null
+    total_volume: number | null
 }

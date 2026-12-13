@@ -1,3 +1,4 @@
+import type { SortKey } from "../utils/sortCoins";
 import CoinsFilter from "./CoinsFilter";
 import CoinsLimit from "./CoinsLimit";
 import CoinsSort from "./CoinsSort";
@@ -12,10 +13,10 @@ function CoinsToolbar({
 }: {
     filter: string;
     limit: number;
-    sort: string;
+    sort: SortKey;
     onFilterChange: (newFilter: string) => void;
     onLimitChange: (newLimit: number) => void;
-    onSortChange: (newSort: string) => void
+    onSortChange: (newSort: SortKey) => void
 }) {
     return (
         <div
