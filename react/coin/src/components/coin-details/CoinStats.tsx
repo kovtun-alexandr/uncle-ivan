@@ -36,7 +36,7 @@ function CoinStats({ coinDetails }: CoinStatsProps) {
                 <a
                     href={homepage}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="rounded-lg border border-line p-3 text-accent hover:underline"
                 >
                     Website ↗
