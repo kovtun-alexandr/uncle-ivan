@@ -14,6 +14,9 @@ import { useState } from 'react';
 import { useCoinChartPoint } from '../../hooks/useCoinChartPoint';
 import CoinChartPeriod from './CoinChartPeriod';
 import { formatChartLabel, formatDateTime, formatUSD } from '../../utils/formatters';
+import Loading from '../Loading';
+import ErrorMessage from '../ErrorMessage';
+import { useChartColors } from '../../hooks/useChartColors';
 
 ChartJS.register(
     CategoryScale,
@@ -27,9 +30,11 @@ ChartJS.register(
 function CoinChart() {
     const { id } = useParams<{ id: string }>()
     const [period, setPeriod] = useState(7) // Default to 7 days
-    const { chartData, loading, error } = useCoinChartPoint(id!, period)
+    const { chartData, loading, error, refetch } = useCoinChartPoint(id!, period)
 
     const labels = chartData?.map(point => formatChartLabel(point[0], period)) ?? []
+
+    const colors = useChartColors()
 
     const data = {
         labels: labels,
@@ -51,7 +56,6 @@ function CoinChart() {
             legend: { display: false },
             tooltip: {
                 callbacks: {
-                    // у підказці показуємо повну дату і час
                     title: (items) =>
                         chartData ? formatDateTime(chartData[items[0].dataIndex][0]) : '',
                     label: (item) => formatUSD(item.parsed.y),
@@ -59,7 +63,14 @@ function CoinChart() {
             },
         },
         scales: {
-            x: { ticks: { maxTicksLimit: 8, maxRotation: 0 } },
+            x: {
+                ticks: { color: colors.text, maxTicksLimit: 8, maxRotation: 0 },
+                grid: { color: colors.grid },
+            },
+            y: {
+                ticks: { color: colors.text, callback: (value) => formatUSD(Number(value)) },
+                grid: { color: colors.grid },
+            },
         },
     }
 
@@ -70,8 +81,8 @@ function CoinChart() {
                 onPeriodChange={setPeriod}
             />
 
-            {loading && <p>Loading chart...</p>}
-            {error && <p>{error}</p>}
+            {loading && <Loading />}
+            {error && <ErrorMessage message={error} onRetry={refetch} />}
 
             {!loading && !error && <Line data={data} options={options} />}
         </section>
