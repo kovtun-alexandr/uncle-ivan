@@ -24,7 +24,7 @@ export function useCoinChartPoint(id: string, days: number) {
         }
 
         loadCoinChartData()
-
+        return () => controller.abort()
     }, [id, days])
 
     return { chartData, loading, error }
