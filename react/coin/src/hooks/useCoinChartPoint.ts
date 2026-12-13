@@ -6,6 +6,7 @@ export function useCoinChartPoint(id: string, days: number) {
     const [chartData, setChartData] = useState<CoinChartPoint[] | null>(null)
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState<string | null>(null)
+    const [attempt, setAttempt] = useState(0)
 
     useEffect(() => {
         const controller = new AbortController()
@@ -25,7 +26,9 @@ export function useCoinChartPoint(id: string, days: number) {
 
         loadCoinChartData()
         return () => controller.abort()
-    }, [id, days])
+    }, [id, days, attempt])
 
-    return { chartData, loading, error }
+    const refetch = () => setAttempt((n) => n + 1)
+
+    return { chartData, loading, error, refetch }
 }
