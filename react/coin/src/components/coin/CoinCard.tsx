@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import type { Coin } from "../../types/coin";
+import { formatPercentage, formatUSD } from "../../utils/formatters";
 
 interface CoinCardProps {
     coin: Coin
@@ -7,6 +8,8 @@ interface CoinCardProps {
 
 function CoinCard({ coin }: CoinCardProps) {
     const change = coin.price_change_percentage_24h
+    const changeColor =
+        change == null ? "text-muted" : change >= 0 ? "text-green-500" : "text-red-500";
     return (
         <Link
             to={`/coin/${coin.id}`}
@@ -22,11 +25,13 @@ function CoinCard({ coin }: CoinCardProps) {
                     <p className="text-sm text-muted">{coin.symbol.toUpperCase()}</p>
                 </div>
             </div>
-            <p>Price: ${coin.current_price?.toLocaleString() ?? "—"}</p>
-            <p className={change !== null && change >= 0 ? "text-green-500" : "text-red-500"}>
-                Change 24h: {change !== null ? `${change.toFixed(2)}%` : "—"}
+            <p>Price: {formatUSD(coin.current_price)}</p>
+            <p>Change 24h: {' '}
+                <span className={changeColor}>
+                    {formatPercentage(change)}
+                </span>
             </p>
-            <p>Market Cap: ${coin.market_cap?.toLocaleString() ?? "—"}</p>
+            <p>Market Cap: {formatUSD(coin.market_cap)}</p>
         </Link>
     );
 }
