@@ -12,6 +12,8 @@
     "suspicious": "warn"
   },
   "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
     "react/rules-of-hooks": "error",
     "react/only-export-components": [
       "warn",

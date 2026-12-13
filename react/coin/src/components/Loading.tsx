@@ -1,6 +1,6 @@
 function Loading() {
     return (
-        <div
+        <output
             role="status"
             aria-live="polite"
             className="flex items-center justify-center py-16"
@@ -30,7 +30,7 @@ function Loading() {
                 </text>
             </svg>
             <span className="sr-only">Loading...</span>
-        </div>
+        </output>
     );
 }
 
