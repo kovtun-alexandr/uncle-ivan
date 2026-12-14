@@ -38,20 +38,18 @@ function HomePage() {
 
     return (
         <section className="home-page space-y-4">
+            <CoinsToolbar
+                filter={filter}
+                limit={limit}
+                sort={sort}
+                onFilterChange={handleFilterChange}
+                onLimitChange={handleLimitChange}
+                onSortChange={handleSortChange}
+            />
             {loading && <Loading />}
             {error && <ErrorMessage message={error} onRetry={refetch} />}
             {!loading && !error && (
-                <>
-                    <CoinsToolbar
-                        filter={filter}
-                        limit={limit}
-                        sort={sort}
-                        onFilterChange={handleFilterChange}
-                        onLimitChange={handleLimitChange}
-                        onSortChange={handleSortChange}
-                    />
-                    <CoinList coins={filteredCoins} />
-                </>
+                <CoinList coins={filteredCoins} />
             )}
         </section>
     );
