@@ -5,6 +5,7 @@ import ErrorMessage from "../components/ErrorMessage";
 import Loading from "../components/Loading";
 import { useCoins } from "../hooks/useCoins";
 import { SORT_OPTIONS, type SortKey } from "../utils/sortCoins";
+import EmptyState from "../components/EmptyState";
 
 function HomePage() {
     const [limit, setLimit] = useState(10)
@@ -46,8 +47,18 @@ function HomePage() {
                 onLimitChange={handleLimitChange}
                 onSortChange={handleSortChange}
             />
+
             {loading && <Loading />}
             {error && <ErrorMessage message={error} onRetry={refetch} />}
+
+            {!loading && !error && filteredCoins.length === 0 && filter && (
+                <EmptyState
+                    message={`No coins match "${filter}"`}
+                    actionLabel="Clear search"
+                    onAction={() => setFilter("")}
+                />
+            )}
+
             {!loading && !error && (
                 <CoinList coins={filteredCoins} />
             )}
