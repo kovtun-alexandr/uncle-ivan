@@ -4,9 +4,10 @@ import { formatPercentage, formatUSD } from "../../utils/formatters";
 
 interface CoinCardProps {
     coin: Coin
+    search: string
 }
 
-function CoinCard({ coin }: CoinCardProps) {
+function CoinCard({ coin, search }: CoinCardProps) {
     const change = coin.price_change_percentage_24h
     const changeColor =
         change == null ? "text-muted" : change >= 0 ? "text-green-500" : "text-red-500";
@@ -14,6 +15,7 @@ function CoinCard({ coin }: CoinCardProps) {
         <Link
             to={`/coin/${coin.id}`}
             key={coin.id}
+            state={{ fromSearch: search }}
             className="rounded-xl border p-4 border-line transition-all duration-300  ease-in-out hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(34,211,238,0.2)]"
         >
             <div

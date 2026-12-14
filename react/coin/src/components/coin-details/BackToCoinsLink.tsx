@@ -1,11 +1,11 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 
 function BackToCoinsLink({ children }: { children?: React.ReactNode }) {
+    const location = useLocation();
+    const fromSearch = (location.state as { fromSearch?: string } | null)?.fromSearch ?? "";
+
     return (
-        <Link
-            to="/"
-            className="text-accent hover:underline"
-        >
+        <Link to={{ pathname: "/", search: fromSearch }} className="text-accent hover:underline">
             {children}
         </Link>
     );
