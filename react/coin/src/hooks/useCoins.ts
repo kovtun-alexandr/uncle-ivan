@@ -26,6 +26,8 @@ export function useCoins(limit: number) {
 
         loadCoins()
         return () => controller.abort()
+        // attempt is a retry trigger: changing it re-runs the effect
+        // oxlint-disable-next-line react/exhaustive-effect-dependencies
     }, [limit, attempt])
 
     const refetch = () => setAttempt((n) => n + 1)

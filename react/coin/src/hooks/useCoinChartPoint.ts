@@ -26,6 +26,8 @@ export function useCoinChartPoint(id: string, days: number) {
 
         loadCoinChartData()
         return () => controller.abort()
+        // attempt is a retry trigger: changing it re-runs the effect
+        // oxlint-disable-next-line react/exhaustive-effect-dependencies
     }, [id, days, attempt])
 
     const refetch = () => setAttempt((n) => n + 1)
