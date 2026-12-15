@@ -14,23 +14,30 @@ function CoinDetailsPage() {
     const { coinDetails, loading, error, refetch } = useCoinDetails(id!);
     const description = coinDetails?.description?.en?.replace(/<[^>]*>/g, "") ?? "";
 
+    const pageTitle = coinDetails
+        ? `${coinDetails.name} (${coinDetails.symbol.toUpperCase()}) — Coin`
+        : "Coin";
+
     return (
-        <section className="coin-details-page flex flex-col gap-4">
-            {loading && <Loading />}
-            {error && <ErrorMessage message={error} onRetry={refetch} />}
-            {!loading && !error && coinDetails && (
-                <>
-                    <CoinHeader coinDetails={coinDetails} />
-                    <CoinPrice coinDetails={coinDetails} />
-                    <CoinChart />
-                    <CoinStats coinDetails={coinDetails} />
-                    {description && (
-                        <CoinDescription description={description} />
-                    )}
-                    <BackToCoinsLink>&larr; Back to Coins List</BackToCoinsLink>
-                </>
-            )}
-        </section>
+        <>
+            <title>{pageTitle}</title>
+            <section className="coin-details-page flex flex-col gap-4">
+                {loading && <Loading />}
+                {error && <ErrorMessage message={error} onRetry={refetch} />}
+                {!loading && !error && coinDetails && (
+                    <>
+                        <CoinHeader coinDetails={coinDetails} />
+                        <CoinPrice coinDetails={coinDetails} />
+                        <CoinChart />
+                        <CoinStats coinDetails={coinDetails} />
+                        {description && (
+                            <CoinDescription description={description} />
+                        )}
+                        <BackToCoinsLink>&larr; Back to Coins List</BackToCoinsLink>
+                    </>
+                )}
+            </section>
+        </>
     );
 }
 

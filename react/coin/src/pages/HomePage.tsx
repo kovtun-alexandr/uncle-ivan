@@ -17,35 +17,38 @@ function HomePage() {
     const isEmpty = isReady && filteredCoins.length === 0;
 
     return (
-        <section className="home-page space-y-4">
-            <CoinsToolbar
-                filter={filter}
-                limit={limit}
-                sort={sort}
-                onFilterChange={setFilter}
-                onLimitChange={setLimit}
-                onSortChange={setSort}
-            />
-
-            {loading && <Loading />}
-            {error && <ErrorMessage message={error} onRetry={refetch} />}
-
-            {isEmpty && (
-                <EmptyState
-                    message={
-                        trimmedFilter
-                            ? `No coins match "${trimmedFilter}"`
-                            : "No coins available"
-                    }
-                    actionLabel={trimmedFilter ? "Clear search" : "Retry"}
-                    onAction={trimmedFilter ? () => setFilter("") : refetch}
+        <>
+            <title>Coin</title>
+            <section className="home-page space-y-4">
+                <CoinsToolbar
+                    filter={filter}
+                    limit={limit}
+                    sort={sort}
+                    onFilterChange={setFilter}
+                    onLimitChange={setLimit}
+                    onSortChange={setSort}
                 />
-            )}
 
-            {isReady && filteredCoins.length > 0 && (
-                <CoinList coins={filteredCoins} />
-            )}
-        </section>
+                {loading && <Loading />}
+                {error && <ErrorMessage message={error} onRetry={refetch} />}
+
+                {isEmpty && (
+                    <EmptyState
+                        message={
+                            trimmedFilter
+                                ? `No coins match "${trimmedFilter}"`
+                                : "No coins available"
+                        }
+                        actionLabel={trimmedFilter ? "Clear search" : "Retry"}
+                        onAction={trimmedFilter ? () => setFilter("") : refetch}
+                    />
+                )}
+
+                {isReady && filteredCoins.length > 0 && (
+                    <CoinList coins={filteredCoins} />
+                )}
+            </section>
+        </>
     );
 }
 
