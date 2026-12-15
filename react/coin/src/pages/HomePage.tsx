@@ -12,6 +12,10 @@ function HomePage() {
     const { coins, loading, error, refetch } = useCoins(limit)
     const filteredCoins = useFilteredCoins(coins, filter, sort)
 
+    const trimmedFilter = filter.trim();
+    const isReady = !loading && !error;
+    const isEmpty = isReady && filteredCoins.length === 0;
+
     return (
         <section className="home-page space-y-4">
             <CoinsToolbar
@@ -26,15 +30,19 @@ function HomePage() {
             {loading && <Loading />}
             {error && <ErrorMessage message={error} onRetry={refetch} />}
 
-            {!loading && !error && filteredCoins.length === 0 && filter && (
+            {isEmpty && (
                 <EmptyState
-                    message={`No coins match "${filter}"`}
-                    actionLabel="Clear search"
-                    onAction={() => setFilter("")}
+                    message={
+                        trimmedFilter
+                            ? `No coins match "${trimmedFilter}"`
+                            : "No coins available"
+                    }
+                    actionLabel={trimmedFilter ? "Clear search" : "Retry"}
+                    onAction={trimmedFilter ? () => setFilter("") : refetch}
                 />
             )}
 
-            {!loading && !error && (
+            {isReady && filteredCoins.length > 0 && (
                 <CoinList coins={filteredCoins} />
             )}
         </section>
