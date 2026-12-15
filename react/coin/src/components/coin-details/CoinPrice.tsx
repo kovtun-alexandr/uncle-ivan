@@ -10,12 +10,15 @@ function CoinPrice({ coinDetails }: CoinPriceProps) {
     return (
         <div>
             <p className="text-4xl font-bold">{formatUSD(m.current_price.usd)}</p>
-            <p
-                className={
-                    (m.price_change_percentage_24h ?? 0) >= 0 ? "text-green-500" : "text-red-500"
-                }
-            >
-                {formatPercentage(m.price_change_percentage_24h)} in 24 hours
+            <p>
+                <span
+                    className={
+                        (m.price_change_percentage_24h ?? 0) >= 0 ? "text-green-500" : "text-red-500"
+                    }
+                >
+                    {formatPercentage(m.price_change_percentage_24h)}
+                </span>
+                {' in 24 hours'}
             </p>
         </div>
     );
