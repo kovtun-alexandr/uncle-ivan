@@ -57,8 +57,14 @@ function CoinChart() {
             legend: { display: false },
             tooltip: {
                 callbacks: {
-                    title: (items) =>
-                        chartData ? formatDateTime(chartData[items[0].dataIndex][0]) : '',
+                    title: (items) => {
+                        const dataIndex = items[0]?.dataIndex;
+                        const timestamp = dataIndex !== undefined
+                            ? chartData?.[dataIndex]?.[0]
+                            : undefined;
+
+                        return timestamp !== undefined ? formatDateTime(timestamp) : '';
+                    },
                     label: (item) => formatUSD(item.parsed.y),
                 },
             },
