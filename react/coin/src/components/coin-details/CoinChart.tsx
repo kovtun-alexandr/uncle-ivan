@@ -31,7 +31,7 @@ ChartJS.register(
 function CoinChart() {
     const { id } = useParams<{ id: string }>()
     const [period, setPeriod] = useState<ChartPeriod>(DEFAULT_CHART_PERIOD);
-    const { chartData, loading, error, refetch } = useCoinChartPoint(id!, period)
+    const { chartData, loading, error, refetch } = useCoinChartPoint(id, period)
 
     const labels = chartData?.map(point => formatChartLabel(point[0], period)) ?? []
 
@@ -74,6 +74,8 @@ function CoinChart() {
             },
         },
     }
+
+    if (!id) return <ErrorMessage message="Coin id is missing" />
 
     return (
         <section className="coin-chart flex flex-col gap-4 rounded-md">
