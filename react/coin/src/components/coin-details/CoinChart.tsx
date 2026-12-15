@@ -6,7 +6,6 @@ import {
     PointElement,
     LineElement,
     Tooltip,
-    Legend,
     type ChartOptions,
 } from 'chart.js';
 import { useParams } from 'react-router';
@@ -24,8 +23,7 @@ ChartJS.register(
     LinearScale,
     PointElement,
     LineElement,
-    Tooltip,
-    Legend
+    Tooltip
 );
 
 function CoinChart() {
@@ -54,7 +52,6 @@ function CoinChart() {
     const options: ChartOptions<'line'> = {
         interaction: { mode: 'index', intersect: false },
         plugins: {
-            legend: { display: false },
             tooltip: {
                 callbacks: {
                     title: (items) => {
