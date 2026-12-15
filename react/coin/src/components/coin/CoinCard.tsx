@@ -14,7 +14,6 @@ function CoinCard({ coin, search }: CoinCardProps) {
     return (
         <Link
             to={`/coin/${coin.id}`}
-            key={coin.id}
             state={{ fromSearch: search }}
             className="rounded-xl border p-4 border-line transition-all duration-300  ease-in-out hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(34,211,238,0.2)]"
         >
