@@ -1,7 +1,6 @@
 function Loading() {
     return (
         <output
-            role="status"
             aria-live="polite"
             className="flex items-center justify-center py-16"
         >
