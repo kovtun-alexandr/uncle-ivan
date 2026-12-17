@@ -5,6 +5,8 @@ import type { CoinDetails } from "../types/coinDetails";
 const API_URL = import.meta.env.VITE_COINS_API_URL as string;
 const DETAILS_URL = import.meta.env.VITE_COINS_DETAILS_API_URL as string;
 
+if (!API_URL || !DETAILS_URL) throw new Error('Missing environment variables for Coins API')
+
 export async function fetchCoins(limit: number, signal?: AbortSignal): Promise<Coin[]> {
     const url = `${API_URL}&order=market_cap_desc&per_page=${limit}&page=1&sparkline=false`
     const res = await fetch(url, { signal })
