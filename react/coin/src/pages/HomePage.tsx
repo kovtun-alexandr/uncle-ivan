@@ -20,6 +20,7 @@ function HomePage() {
         <>
             <title>Coin</title>
             <section className="home-page space-y-4">
+                <h1 className="text-2xl font-semibold">Coins</h1>
                 <CoinsToolbar
                     filter={filter}
                     limit={limit}
