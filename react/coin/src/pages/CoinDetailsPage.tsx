@@ -18,6 +18,8 @@ function CoinDetailsPage() {
         ? `${coinDetails.name} (${coinDetails.symbol.toUpperCase()}) — Coin`
         : "Coin";
 
+    if (!id) return <ErrorMessage message="Coin id is missing" />;
+
     return (
         <>
             <title>{pageTitle}</title>

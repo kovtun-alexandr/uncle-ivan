@@ -4,7 +4,7 @@ import { fetchCoinDetails } from "../api/coins"
 
 export function useCoinDetails(id: string | undefined) {
     const [coinDetails, setCoinDetails] = useState<CoinDetails | null>(null)
-    const [loading, setLoading] = useState(true)
+    const [loading, setLoading] = useState(Boolean(id))
     const [error, setError] = useState<string | null>(null)
     const [attempt, setAttempt] = useState(0)
 
@@ -36,5 +36,10 @@ export function useCoinDetails(id: string | undefined) {
 
     const refetch = () => setAttempt((n) => n + 1)
 
-    return { coinDetails, loading, error, refetch }
+    return {
+        coinDetails,
+        loading: Boolean(id) && loading,
+        error,
+        refetch
+    }
 }

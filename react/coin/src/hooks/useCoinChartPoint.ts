@@ -4,7 +4,7 @@ import { fetchCoinChartData } from "../api/coins"
 
 export function useCoinChartPoint(id: string | undefined, days: number) {
     const [chartData, setChartData] = useState<CoinChartPoint[] | null>(null)
-    const [loading, setLoading] = useState(true)
+    const [loading, setLoading] = useState(Boolean(id))
     const [error, setError] = useState<string | null>(null)
     const [attempt, setAttempt] = useState(0)
 
@@ -35,5 +35,10 @@ export function useCoinChartPoint(id: string | undefined, days: number) {
 
     const refetch = () => setAttempt((n) => n + 1)
 
-    return { chartData, loading, error, refetch }
+    return {
+        chartData,
+        loading: Boolean(id) && loading,
+        error,
+        refetch
+    }
 }
