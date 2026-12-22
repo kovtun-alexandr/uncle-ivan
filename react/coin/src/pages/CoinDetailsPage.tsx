@@ -35,9 +35,9 @@ function CoinDetailsPage() {
                         {description && (
                             <CoinDescription description={description} />
                         )}
-                        <BackToCoinsLink>&larr; Back to Coins List</BackToCoinsLink>
                     </>
                 )}
+                <BackToCoinsLink>&larr; Back to Coins List</BackToCoinsLink>
             </section>
         </>
     );
