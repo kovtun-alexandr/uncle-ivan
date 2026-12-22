@@ -18,7 +18,9 @@ function Stat({ label, value, colored }: { label: string; value: string; colored
 
 function CoinStats({ coinDetails }: CoinStatsProps) {
     const m = coinDetails.market_data;
-    const homepage = coinDetails.links.homepage[0]
+    const homepage = coinDetails.links.homepage.find((url) =>
+        /^https?:\/\//i.test(url.trim())
+    );
     return (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <Stat label="Max 24h" value={formatUSD(m.high_24h.usd)} />
@@ -37,9 +39,10 @@ function CoinStats({ coinDetails }: CoinStatsProps) {
                     href={homepage}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-line p-3 text-accent hover:underline"
+                    className="flex flex-col justify-between rounded-lg border border-line p-3 text-accent hover:underline"
                 >
-                    Website ↗
+                    <span className="text-sm text-muted">Official Website</span>
+                    <span className="font-semibold">Visit Website ↗</span>
                 </a>
             )}
         </div>
