@@ -12,7 +12,11 @@ import CoinChart from "../components/coin-details/CoinChart";
 function CoinDetailsPage() {
     const { id } = useParams<{ id: string }>();
     const { coinDetails, loading, error, refetch } = useCoinDetails(id!);
-    const description = coinDetails?.description?.en?.replace(/<[^>]*>/g, "") ?? "";
+    const description = coinDetails?.description?.en
+        ? new DOMParser()
+            .parseFromString(coinDetails.description.en, "text/html")
+            .body.textContent ?? ""
+        : "";
 
     const pageTitle = coinDetails
         ? `${coinDetails.name} (${coinDetails.symbol.toUpperCase()}) — Coin`
