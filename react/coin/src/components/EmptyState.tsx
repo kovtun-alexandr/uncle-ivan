@@ -27,7 +27,7 @@ function EmptyState({ message, actionLabel, onAction }: EmptyStateProps) {
                 <button
                     type="button"
                     onClick={onAction}
-                    className="rounded-lg border border-line px-4 py-2 text-sm text-heading transition-colors hover:bg-line/40"
+                    className="rounded-lg border border-line px-4 py-2 text-sm text-heading transition-colors hover:bg-line/40 cursor-pointer"
                 >
                     {actionLabel}
                 </button>

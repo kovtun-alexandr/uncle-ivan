@@ -38,7 +38,7 @@ function CoinDescription({ description }: { description: string }) {
                 <button
                     type="button"
                     onClick={() => setExpanded((v) => !v)}
-                    className="mt-2 text-accent hover:underline"
+                    className="mt-2 text-accent hover:underline cursor-pointer"
                 >
                     {expanded ? "Show less" : "Show more"}
                 </button>
