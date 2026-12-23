@@ -8,8 +8,8 @@ import { useCoinsParams } from "../hooks/useCoinsParams";
 import { useFilteredCoins } from "../hooks/useFilteredCoins";
 
 function HomePage() {
-    const { filter, sort, limit, setFilter, setSort, setLimit } = useCoinsParams();
-    const { coins, loading, error, refetch } = useCoins(limit)
+    const { filter, sort, setFilter, setSort } = useCoinsParams();
+    const { coins, loading, error, refetch } = useCoins()
     const filteredCoins = useFilteredCoins(coins, filter, sort)
 
     const trimmedFilter = filter.trim();
@@ -23,10 +23,8 @@ function HomePage() {
                 <h1 className="text-2xl font-semibold">Coins</h1>
                 <CoinsToolbar
                     filter={filter}
-                    limit={limit}
                     sort={sort}
                     onFilterChange={setFilter}
-                    onLimitChange={setLimit}
                     onSortChange={setSort}
                 />
 
