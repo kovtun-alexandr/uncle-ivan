@@ -17,6 +17,7 @@ import Loading from '../Loading';
 import ErrorMessage from '../ErrorMessage';
 import { useChartColors } from '../../hooks/useChartColors';
 import { DEFAULT_CHART_PERIOD, type ChartPeriod } from '../../constants/chartPeriods';
+import EmptyState from '../EmptyState';
 
 ChartJS.register(
     CategoryScale,
@@ -34,6 +35,8 @@ function CoinChart() {
     const labels = chartData?.map(point => formatChartLabel(point[0], period)) ?? []
 
     const colors = useChartColors()
+
+    const hasData = Boolean(chartData && chartData.length > 0)
 
     const data = {
         labels: labels,
@@ -87,10 +90,29 @@ function CoinChart() {
                 onPeriodChange={setPeriod}
             />
 
-            {loading && <Loading />}
-            {error && <ErrorMessage message={error} onRetry={refetch} />}
+            {error ? (
+                <ErrorMessage message={error} onRetry={refetch} />
+            ) : !loading && !hasData ? (
+                <EmptyState
+                    message="No chart data available for this period"
+                    actionLabel="Retry"
+                    onAction={refetch}
+                />
+            ) : (
+                <div className="relative min-h-72">
+                    {loading && (
+                        <div className="absolute inset-0 z-10 flex items-center justify-center">
+                            <Loading />
+                        </div>
+                    )}
 
-            {!loading && !error && <Line data={data} options={options} />}
+                    {hasData && (
+                        <div className={loading ? "opacity-40 pointer-events-none transition-opacity" : "transition-opacity"}>
+                            <Line data={data} options={options} />
+                        </div>
+                    )}
+                </div>
+            )}
         </section>
     );
 }
