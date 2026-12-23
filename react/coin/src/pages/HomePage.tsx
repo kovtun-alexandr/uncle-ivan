@@ -4,7 +4,7 @@ import ErrorMessage from "../components/ErrorMessage";
 import Loading from "../components/Loading";
 import { useCoins } from "../hooks/useCoins";
 import EmptyState from "../components/EmptyState";
-import { useCoinsParams } from "../hooks/useCoinParams";
+import { useCoinsParams } from "../hooks/useCoinsParams";
 import { useFilteredCoins } from "../hooks/useFilteredCoins";
 
 function HomePage() {
