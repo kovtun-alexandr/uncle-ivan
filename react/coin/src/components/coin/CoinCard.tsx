@@ -11,6 +11,8 @@ function CoinCard({ coin, search }: CoinCardProps) {
     const change = coin.price_change_percentage_24h
     const changeColor =
         change == null ? "text-muted" : change >= 0 ? "text-green-500" : "text-red-500";
+
+    console.log(coin)
     return (
         <Link
             to={`/coin/${coin.id}`}
@@ -20,13 +22,20 @@ function CoinCard({ coin, search }: CoinCardProps) {
             <div
                 className="mb-3 flex items-center gap-3"
             >
-                <img src={coin.image} alt={coin.name} className="h-10 w-10" />
+                <img
+                    src={coin.image}
+                    alt={coin.name}
+                    loading="lazy"
+                    className="size-10"
+                />
                 <div>
                     <h2 className="font-semibold">{coin.name}</h2>
                     <p className="text-sm text-muted">{coin.symbol.toUpperCase()}</p>
                 </div>
             </div>
+            <p>Rank: {coin.market_cap_rank != null ? `#${coin.market_cap_rank}` : "—"}</p>
             <p>Price: {formatUSD(coin.current_price)}</p>
+            <p>Volume (24h): {formatUSD(coin.total_volume)}</p>
             <p>Change 24h: {' '}
                 <span className={changeColor}>
                     {formatPercentage(change)}
