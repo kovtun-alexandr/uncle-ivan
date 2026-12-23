@@ -2,7 +2,7 @@ import type { Coin } from "../types/coin"
 
 export const SORT_OPTIONS = {
     market_cap: {
-        label: "Capitalization (from the larger)",
+        label: "Capitalization (from the largest)",
         compare: (a: Coin, b: Coin) =>
             compareNullable(a.market_cap, b.market_cap, -1)
     },
