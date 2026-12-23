@@ -6,11 +6,20 @@ import { useCoins } from "../hooks/useCoins";
 import EmptyState from "../components/EmptyState";
 import { useCoinsParams } from "../hooks/useCoinsParams";
 import { useFilteredCoins } from "../hooks/useFilteredCoins";
+import Pagination from "../components/Pagination";
+
+const ITEMS_PER_PAGE = 12;
+const COINS_FETCH_LIMIT = 250
 
 function HomePage() {
-    const { filter, sort, setFilter, setSort } = useCoinsParams();
-    const { coins, loading, error, refetch } = useCoins()
+    const { filter, sort, page, setFilter, setSort, setPage } = useCoinsParams();
+    const { coins, loading, error, refetch } = useCoins(COINS_FETCH_LIMIT)
     const filteredCoins = useFilteredCoins(coins, filter, sort)
+
+    const totalPages = Math.max(1, Math.ceil(filteredCoins.length / ITEMS_PER_PAGE));
+    const currentPage = Math.min(page, totalPages);
+    const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+    const paginatedCoins = filteredCoins.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
     const trimmedFilter = filter.trim();
     const isReady = !loading && !error;
@@ -43,8 +52,15 @@ function HomePage() {
                     />
                 )}
 
-                {isReady && filteredCoins.length > 0 && (
-                    <CoinList coins={filteredCoins} />
+                {isReady && paginatedCoins.length > 0 && (
+                    <>
+                        <CoinList coins={paginatedCoins} />
+                        <Pagination
+                            currentPage={currentPage}
+                            totalPages={totalPages}
+                            onPageChange={setPage}
+                        />
+                    </>
                 )}
             </section>
         </>

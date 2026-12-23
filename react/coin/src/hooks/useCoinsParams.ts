@@ -2,6 +2,7 @@ import { useSearchParams } from "react-router";
 import { SORT_OPTIONS, type SortKey } from "../utils/sortCoins";
 
 const DEFAULT_SORT: SortKey = "market_cap";
+const DEFAULT_PAGE = 1;
 
 export function useCoinsParams() {
     const [params, setParams] = useSearchParams();
@@ -14,12 +15,23 @@ export function useCoinsParams() {
             ? (sortParam as SortKey)
             : DEFAULT_SORT;
 
-    const update = (key: string, value: string | number, defaultValue: string | number) => {
+    const pageParam = Number(params.get("page"));
+    const page =
+        Number.isInteger(pageParam) && pageParam >= 1 ? pageParam : DEFAULT_PAGE;
+
+    const update = (
+        key: string,
+        value: string | number,
+        defaultValue: string | number,
+        resetPage = false,
+    ) => {
         setParams(
             (prev) => {
                 const next = new URLSearchParams(prev);
                 if (value === defaultValue || value === "") next.delete(key);
                 else next.set(key, String(value));
+
+                if (resetPage) next.delete("page");
                 return next;
             },
             { replace: true },
@@ -29,7 +41,9 @@ export function useCoinsParams() {
     return {
         filter,
         sort,
+        page,
         setFilter: (value: string) => update("q", value, ""),
         setSort: (value: SortKey) => update("sort", value, DEFAULT_SORT),
+        setPage: (value: number) => update("page", value, DEFAULT_PAGE),
     };
 }

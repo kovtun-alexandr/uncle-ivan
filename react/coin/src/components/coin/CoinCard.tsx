@@ -11,8 +11,6 @@ function CoinCard({ coin, search }: CoinCardProps) {
     const change = coin.price_change_percentage_24h
     const changeColor =
         change == null ? "text-muted" : change >= 0 ? "text-green-500" : "text-red-500";
-
-    console.log(coin)
     return (
         <Link
             to={`/coin/${coin.id}`}
