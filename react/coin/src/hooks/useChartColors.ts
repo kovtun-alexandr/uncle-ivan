@@ -5,6 +5,7 @@ function readColors() {
     return {
         text: style.getPropertyValue("--text").trim(),
         grid: style.getPropertyValue("--border").trim(),
+        accent: style.getPropertyValue('--accent').trim() || '#aa3bff'
     };
 }
 

@@ -44,7 +44,7 @@ function CoinChart() {
             {
                 label: 'Price',
                 data: chartData?.map(point => point[1]) || [],
-                borderColor: '#3861fb',
+                borderColor: colors.accent,
                 borderWidth: 2,
                 tension: 0.4,
                 pointRadius: 0,

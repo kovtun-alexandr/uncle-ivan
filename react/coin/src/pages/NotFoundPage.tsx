@@ -23,7 +23,7 @@ function NotFoundPage() {
 
                 <Link
                     to="/"
-                    className="rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
+                    className="rounded-lg bg-accent px-6 py-3 font-medium text-white transition-colors hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:text-slate-950"
                 >
                     Back to home
                 </Link>

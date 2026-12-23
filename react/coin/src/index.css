@@ -6,6 +6,7 @@
   --bg: #fff;
   --border: #e5e4e7;
   --accent: #aa3bff;
+  --accent-hover: #9333ea;
   color-scheme: light dark;
 }
 
@@ -16,6 +17,7 @@
     --bg: #08162c;
     --border: #2e303a;
     --accent: #c084fc;
+    --accent-hover: #a855f7;
   }
 }
 
@@ -26,6 +28,7 @@
   --color-heading: var(--text-h);
   --color-line: var(--border);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
   --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, Consolas, monospace;
 }
