@@ -4,7 +4,7 @@ import { useCachedFetch } from "./useCachedFetch";
 
 export function useCoins(limit: number) {
     const { data, loading, error, refetch } = useCachedFetch<Coin[]>(
-        `coins:all`,
+        `coins:${limit}`,
         (signal) => fetchCoins(limit, signal)
     );
 
