@@ -45,6 +45,11 @@ export function useCachedFetch<T>(
 
         if (existing && existing.expiresAt > Date.now()) return;
 
+        if (existing) {
+            cache.delete(currentKey);
+            notify();
+        }
+
         const controller = new AbortController();
 
         async function load() {
@@ -78,7 +83,7 @@ export function useCachedFetch<T>(
         setAttempt((n) => n + 1);
     };
 
-    const error = key && !entry && errorState?.key === key ? errorState.message : null;
+    const error = key && errorState?.key === key ? errorState.message : null;
 
     return {
         data: entry?.data ?? null,
