@@ -37,7 +37,10 @@ function CoinDetailsPage() {
                         <CoinChart />
                         <CoinStats coinDetails={coinDetails} />
                         {description && (
-                            <CoinDescription description={description} />
+                            <CoinDescription
+                                key={coinDetails.id}
+                                description={description}
+                            />
                         )}
                     </>
                 )}

@@ -21,7 +21,7 @@ function CoinDescription({ description }: { description: string }) {
         observer.observe(element);
 
         return () => observer.disconnect();
-    }, [description, expanded]);
+    }, [expanded]);
 
     return (
         <div>
