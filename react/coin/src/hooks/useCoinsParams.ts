@@ -42,8 +42,8 @@ export function useCoinsParams() {
         filter,
         sort,
         page,
-        setFilter: (value: string) => update("q", value, ""),
-        setSort: (value: SortKey) => update("sort", value, DEFAULT_SORT),
+        setFilter: (value: string) => update("q", value, "", true),
+        setSort: (value: SortKey) => update("sort", value, DEFAULT_SORT, true),
         setPage: (value: number) => update("page", value, DEFAULT_PAGE),
     };
 }
