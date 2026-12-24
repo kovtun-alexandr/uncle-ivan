@@ -6,19 +6,30 @@ interface CacheEntry<T> {
 }
 
 const cache = new Map<string, CacheEntry<unknown>>();
+const listeners = new Set<() => void>();
 const DEFAULT_TTL = 60_000;
+
+function subscribe(listener: () => void) {
+    listeners.add(listener);
+    return () => {
+        listeners.delete(listener);
+    };
+}
+
+function notify() {
+    listeners.forEach((listener) => listener());
+}
 
 export function useCachedFetch<T>(
     key: string | null,
     fetcher: (signal: AbortSignal) => Promise<T>,
     ttl = DEFAULT_TTL
 ) {
-    const cached = key ? (cache.get(key) as CacheEntry<T> | undefined) : undefined;
-    const isFresh = cached !== undefined && cached.expiresAt > Date.now();
+    const entry = useSyncExternalStore(subscribe, () =>
+        key ? (cache.get(key) as CacheEntry<T> | undefined) : undefined
+    );
 
-    const [data, setData] = useState<T | null>(isFresh ? cached.data : null);
-    const [loading, setLoading] = useState(Boolean(key) && !isFresh);
-    const [error, setError] = useState<string | null>(null);
+    const [errorState, setErrorState] = useState<{ key: string; message: string } | null>(null);
     const [attempt, setAttempt] = useState(0);
 
     const fetcherRef = useRef(fetcher);
@@ -30,34 +41,25 @@ export function useCachedFetch<T>(
         if (!key) return;
 
         const currentKey = key;
-        const entry = cache.get(currentKey) as CacheEntry<T> | undefined;
+        const existing = cache.get(currentKey);
 
-        if (attempt === 0 && entry && entry.expiresAt > Date.now()) {
-            setData(entry.data);
-            setLoading(false);
-            setError(null);
-            return;
-        }
+        if (existing && existing.expiresAt > Date.now()) return;
 
         const controller = new AbortController();
 
         async function load() {
-            setLoading(true);
-            setError(null);
             try {
                 const result = await fetcherRef.current(controller.signal);
-                if (!controller.signal.aborted) {
-                    cache.set(currentKey, {
-                        data: result,
-                        expiresAt: Date.now() + ttl,
-                    });
-                    setData(result);
-                }
+                if (controller.signal.aborted) return;
+
+                cache.set(currentKey, { data: result, expiresAt: Date.now() + ttl });
+                notify();
             } catch (err) {
                 if (err instanceof Error && err.name === "AbortError") return;
-                setError(err instanceof Error ? err.message : "Unknown error");
-            } finally {
-                if (!controller.signal.aborted) setLoading(false);
+                setErrorState({
+                    key: currentKey,
+                    message: err instanceof Error ? err.message : "Unknown error",
+                });
             }
         }
 
@@ -68,14 +70,20 @@ export function useCachedFetch<T>(
     }, [key, ttl, attempt]);
 
     const refetch = () => {
-        if (key) cache.delete(key);
+        if (key) {
+            cache.delete(key)
+            notify()
+        }
+        setErrorState(null);
         setAttempt((n) => n + 1);
     };
 
+    const error = key && !entry && errorState?.key === key ? errorState.message : null;
+
     return {
-        data: key ? data : null,
-        loading: Boolean(key) && loading,
-        error: key ? error : null,
+        data: entry?.data ?? null,
+        loading: Boolean(key) && !entry && error === null,
+        error,
         refetch,
     };
 }
