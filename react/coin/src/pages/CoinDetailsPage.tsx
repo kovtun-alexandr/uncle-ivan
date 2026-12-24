@@ -11,7 +11,7 @@ import CoinChart from "../components/coin-details/CoinChart";
 
 function CoinDetailsPage() {
     const { id } = useParams<{ id: string }>();
-    const { coinDetails, loading, error, refetch } = useCoinDetails(id!);
+    const { coinDetails, loading, error, refetch } = useCoinDetails(id);
     const description = coinDetails?.description?.en
         ? new DOMParser()
             .parseFromString(coinDetails.description.en, "text/html")
