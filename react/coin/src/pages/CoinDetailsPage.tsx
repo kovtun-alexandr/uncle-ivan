@@ -8,15 +8,26 @@ import CoinStats from "../components/coin-details/CoinStats";
 import CoinDescription from "../components/coin-details/CoinDescription";
 import BackToCoinsLink from "../components/coin-details/BackToCoinsLink";
 import CoinChart from "../components/coin-details/CoinChart";
+import { useMemo } from "react";
 
 function CoinDetailsPage() {
     const { id } = useParams<{ id: string }>();
     const { coinDetails, loading, error, refetch } = useCoinDetails(id);
-    const description = coinDetails?.description?.en
-        ? new DOMParser()
-            .parseFromString(coinDetails.description.en, "text/html")
-            .body.textContent ?? ""
-        : "";
+
+    const description = useMemo(() => {
+        const rawHtml = coinDetails?.description?.en;
+        if (!rawHtml) return "";
+
+        const formattedHtml = rawHtml
+            .replace(/<br\s*\/?>/gi, "\n")
+            .replace(/<\/p>/gi, "\n\n");
+
+        const parsedText =
+            new DOMParser().parseFromString(formattedHtml, "text/html").body
+                .textContent ?? "";
+
+        return parsedText.replace(/\n{3,}/g, "\n\n").trim();
+    }, [coinDetails?.description?.en]);
 
     const pageTitle = coinDetails
         ? `${coinDetails.name} (${coinDetails.symbol.toUpperCase()}) — Coin`
